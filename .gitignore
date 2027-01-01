@@ -1,0 +1,14 @@
+/dist/
+/Data/
+/Output/
+/tools/
+/src/notices/
+/src/Forma.ico
+*.exe
+*.zip
+*.pdb
+*.log
+*.tmp
+*.user
+.vs/
+preferences.json

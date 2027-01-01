@@ -1,0 +1,312 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Forma Video Converter" Width="844" Height="666" MinWidth="700" MinHeight="460"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" Background="#11121A"
+        FontFamily="Segoe UI" FontSize="15" Foreground="#F6F5FB" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display" AllowDrop="True">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="58" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <SolidColorBrush x:Key="panel" Color="#1C1D29"/>
+        <SolidColorBrush x:Key="edge" Color="#333545"/>
+        <SolidColorBrush x:Key="violet" Color="#B7A7FF"/>
+        <LinearGradientBrush x:Key="action" StartPoint="0,0.5" EndPoint="1,0.5">
+            <GradientStop Color="#7055EC" Offset="0"/>
+            <GradientStop Color="#845AF2" Offset="0.6"/>
+            <GradientStop Color="#9057EF" Offset="1"/>
+        </LinearGradientBrush>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#F2F1FA"/>
+            <Setter Property="Background" Value="{StaticResource panel}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource edge}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="outline" CornerRadius="12" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"/>
+                            <Border x:Name="light" CornerRadius="12" Background="White" Opacity="0"/>
+                            <ContentPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="False"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="outline" Property="BorderBrush" Value="#B4A3FF"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="light" Property="Opacity" Value="0.065"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="light" Property="Opacity" Value="0.14"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.48"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ghost" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#B6B7C9"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+        <Style x:Key="barButton" TargetType="Button" BasedOn="{StaticResource ghost}">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Width" Value="39"/>
+        </Style>
+        <Style x:Key="icon" TargetType="Path">
+            <Setter Property="StrokeThickness" Value="1.8"/>
+            <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+            <Setter Property="StrokeLineJoin" Value="Round"/>
+            <Setter Property="StrokeStartLineCap" Value="Round"/>
+            <Setter Property="StrokeEndLineCap" Value="Round"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="label" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#E7E6F3"/>
+            <Setter Property="Height" Value="24"/>
+        </Style>
+        <Style TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="#F3F2FA"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid Margin="5,0">
+                            <Border x:Name="card" Background="{StaticResource panel}" BorderBrush="{StaticResource edge}" BorderThickness="1" CornerRadius="14"/>
+                            <Border x:Name="hover" Background="White" Opacity="0" CornerRadius="14"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Border x:Name="tick" Visibility="Collapsed" Width="17" Height="17" CornerRadius="9" Background="#A38BFF" Margin="0,9,9,0" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                <Path Data="M0,4 L3,7 9,0" Stroke="#1C1734" StrokeThickness="1.8" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="hover" Property="Opacity" Value="0.055"/></Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="card" Property="Background" Value="#2C2549"/>
+                                <Setter TargetName="card" Property="BorderBrush" Value="#9B81FF"/>
+                                <Setter TargetName="card" Property="BorderThickness" Value="2"/>
+                                <Setter TargetName="tick" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="card" Property="BorderBrush" Value="#D6CBFF"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="#F6F5FD"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="item" Background="Transparent" CornerRadius="7" Padding="12,9">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True"><Setter TargetName="item" Property="Background" Value="#413764"/></Trigger>
+                            <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="item" Property="Background" Value="#504672"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Foreground" Value="#F4F3FB"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="border" Background="{StaticResource panel}" BorderBrush="{StaticResource edge}" CornerRadius="12" BorderThickness="1">
+                                            <Path Stroke="#B8B8CB" StrokeThickness="1.7" StrokeLineJoin="Round" Data="M0,0 L6,6 12,0" Margin="0,0,19,0" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="Background" Value="#262733"/></Trigger>
+                                            <Trigger Property="IsChecked" Value="True"><Setter TargetName="border" Property="BorderBrush" Value="#A28CFB"/></Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter VerticalAlignment="Center" Margin="17,0,42,0" IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}"/>
+                            <Popup Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False" IsOpen="{TemplateBinding IsDropDownOpen}" PopupAnimation="Fade">
+                                <Border Background="#242533" BorderBrush="#464759" BorderThickness="1" CornerRadius="12" Padding="5" Margin="0,4" MinWidth="{TemplateBinding ActualWidth}">
+                                    <ScrollViewer MaxHeight="310" VerticalScrollBarVisibility="Auto"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="Frame" ClipToBounds="True">
+        <Grid.Background>
+            <RadialGradientBrush Center="0.76,0.14" GradientOrigin="0.76,0.14" RadiusX="0.66" RadiusY="0.47">
+                <GradientStop Color="#201C37" Offset="0"/>
+                <GradientStop Color="#13141E" Offset="0.68"/>
+                <GradientStop Color="#11121A" Offset="1"/>
+            </RadialGradientBrush>
+        </Grid.Background>
+        <Grid.RowDefinitions><RowDefinition Height="61"/><RowDefinition/></Grid.RowDefinitions>
+        <Border BorderBrush="#282937" BorderThickness="0,0,0,1" Background="#9413141D">
+            <Grid Margin="26,0,11,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image x:Name="Logo" Width="34" Height="34"/>
+                    <TextBlock Text="Forma" Margin="9,0,0,2" FontSize="23" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <TextBlock Text="Video Converter" Margin="7,0,0,0" FontSize="18" FontWeight="SemiBold" Foreground="#D7D5E8" VerticalAlignment="Center"/>
+                    <Border x:Name="PortableBadge" Visibility="Collapsed" CornerRadius="7" Background="#30294D" Margin="13,0,0,0" Padding="9,4" VerticalAlignment="Center">
+                        <TextBlock Text="Portable" FontSize="13" FontWeight="SemiBold" Foreground="#C3B4FF"/>
+                    </Border>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button x:Name="History" Style="{StaticResource ghost}" ToolTip="Последние файлы">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource icon}" StrokeThickness="1.6" Data="M2,8 A8,8 0 1 1 2.8,14 M2,3 L2,8 7,8 M10,5.5 L10,10 13.5,12" Width="21" Height="21"/>
+                            <TextBlock Text="История" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Border Background="#343544" Width="1" Height="20" Margin="11,0"/>
+                    <Button x:Name="Min" Content="&#xE921;" Style="{StaticResource barButton}" ToolTip="Свернуть"/>
+                    <Button x:Name="Max" Content="&#xE922;" Style="{StaticResource barButton}" ToolTip="Развернуть"/>
+                    <Button x:Name="Exit" Content="&#xE8BB;" Style="{StaticResource barButton}" ToolTip="Закрыть"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <ScrollViewer x:Name="Viewport" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Grid.Row="1" VerticalContentAlignment="Center" Focusable="False">
+            <StackPanel Margin="36,0,36,0" MaxWidth="948" VerticalAlignment="Center">
+                <Grid Height="134">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Конвертер" FontSize="36" FontWeight="SemiBold" Margin="-2,-3,0,7"/>
+                        <TextBlock Text="YouTube, VK Видео, Vimeo и другие сайты" Foreground="#A1A2B8" FontSize="15"/>
+                    </StackPanel>
+                    <Image x:Name="Wave" Grid.Column="1" Margin="12,3,-18,10" Stretch="Fill" IsHitTestVisible="False"/>
+                </Grid>
+                <StackPanel x:Name="Controls">
+                    <Grid Height="60">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <Border x:Name="InputFrame" Background="#1B1C28" BorderThickness="1" CornerRadius="13">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="BorderBrush" Value="#3A3B4D"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="#9B7FFF"/></Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <Grid Margin="17,0,9,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <Path x:Name="SourceIcon" Stroke="#B2A6E5" StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M9,14 L15,8 M11,6 L14,3 A5,5 0 0 1 21,10 L17,14 M13,16 L10,19 A5,5 0 0 1 3,12 L7,8" VerticalAlignment="Center"/>
+                                <Grid Grid.Column="1" Margin="11,0,6,0">
+                                    <TextBlock x:Name="Hint" Text="Вставьте ссылку на видео" VerticalAlignment="Center" Foreground="#9798B0" TextTrimming="CharacterEllipsis" IsHitTestVisible="False" FontSize="16"/>
+                                    <TextBox x:Name="Source" FontSize="16" MaxLength="12000" Padding="0" BorderThickness="0" Background="Transparent" Foreground="#F5F5FF" CaretBrush="#C0A2FF" SelectionBrush="#9077E3" VerticalContentAlignment="Center" AllowDrop="False" AutomationProperties.Name="Ссылка на видео или путь к файлу"/>
+                                </Grid>
+                                <Button x:Name="Clear" Grid.Column="2" Visibility="Collapsed" Style="{StaticResource barButton}" Content="&#xE8BB;" ToolTip="Очистить"/>
+                                <Button x:Name="Paste" Grid.Column="3" Height="38" Foreground="#C3B4FF" FontSize="14" Background="#30294D" BorderThickness="0" ToolTip="Вставить ссылку из буфера обмена">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Style="{StaticResource icon}" StrokeThickness="1.55" Data="M5,3 H3 Q1,3 1,5 V15 Q1,17 3,17 H13 Q15,17 15,15 V5 Q15,3 13,3 H11 M5,2 Q5,1 6,1 H10 Q11,1 11,2 V5 H5 Z" Width="17" Height="19"/>
+                                        <TextBlock Text="Вставить" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </Border>
+                        <Button x:Name="Pick" Grid.Column="2" Padding="19,0" ToolTip="Выбрать видео или аудио с компьютера (Ctrl+O)">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource icon}" Stroke="#CCCDDE" Data="M4,1 H13 L19,7 V20 Q19,22 17,22 H4 Q2,22 2,20 V3 Q2,1 4,1 Z M13,1 V7 H19 M7,14 H14 M10.5,10.5 V17.5" Width="22" Height="24"/>
+                                <TextBlock Margin="9,0,0,0" Text="Выбрать файл" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                    <TextBlock Text="Формат" Style="{StaticResource label}" Margin="0,26,0,12"/>
+                    <UniformGrid x:Name="Formats" Rows="1" Columns="6" Height="104" Margin="-5,0"/>
+                    <Grid Margin="0,26,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="0.84*"/><ColumnDefinition Width="18"/><ColumnDefinition Width="1.46*"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock x:Name="QualityLabel" Style="{StaticResource label}" Margin="0,0,0,11" Text="Битрейт"/>
+                            <ComboBox x:Name="Quality" Height="52" AutomationProperties.Name="Качество"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Style="{StaticResource label}" Text="Сохранить в" Margin="0,0,0,11"/>
+                            <Button x:Name="Destination" Height="52" HorizontalContentAlignment="Stretch" FontWeight="Normal" Padding="16,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <Path Style="{StaticResource icon}" Data="M1,6 V3 Q1,1 3,1 H9 L12,4 H20 Q22,4 22,6 V16 Q22,18 20,18 H3 Q1,18 1,16 Z M2,8 H21" Stroke="#B5A5FF" Width="24" Height="20"/>
+                                    <TextBlock x:Name="Folder" Grid.Column="1" VerticalAlignment="Center" Margin="11,0" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="Изменить" Grid.Column="2" VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold" Foreground="#B6A3F9"/>
+                                </Grid>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+                <Grid Margin="0,31,0,0" Height="60">
+                    <Button x:Name="Start" Background="{StaticResource action}" BorderBrush="#44DBC4FF" FontSize="18">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource icon}" Data="M11,1 V15 M5,9 L11,15 17,9 M1,15 V19 Q1,21 3,21 H19 Q21,21 21,19 V15" Width="23" Height="23" StrokeThickness="2"/>
+                            <TextBlock x:Name="StartLabel" Text="Конвертировать в MP3" Margin="12,0,0,1" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Grid x:Name="Busy" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="145"/></Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,22,0">
+                            <DockPanel>
+                                <TextBlock x:Name="Percent" DockPanel.Dock="Right" Foreground="#BFAAFC" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="Stage" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                            </DockPanel>
+                            <Border Height="8" Margin="0,14,0,0" Background="#303142" CornerRadius="4" x:Name="Track" ClipToBounds="True">
+                                <Border x:Name="Fill" Background="{StaticResource action}" CornerRadius="4" HorizontalAlignment="Left">
+                                    <Border.RenderTransform><TranslateTransform x:Name="Pulse"/></Border.RenderTransform>
+                                </Border>
+                            </Border>
+                        </StackPanel>
+                        <Button Grid.Column="1" x:Name="Stop" Content="Отменить" Height="50"/>
+                    </Grid>
+                    <Grid x:Name="Done" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,15,0">
+                            <TextBlock Text="Файл сохранён" FontWeight="SemiBold" FontSize="17" Foreground="#75E1B8"/>
+                            <TextBlock x:Name="ResultFile" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" Foreground="#B8B9CE"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Height="50" x:Name="ShowResult" Content="Показать в папке" Margin="0,0,12,0"/>
+                        <Button Grid.Column="2" Height="50" x:Name="Reset" Background="{StaticResource action}" Content="Ещё один файл" Padding="22,0"/>
+                    </Grid>
+                </Grid>
+                <Grid MinHeight="38">
+                    <TextBlock x:Name="Notice" FontSize="14" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,6,0,6" VerticalAlignment="Center" Foreground="#FF9EA7"/>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+        <Border x:Name="Overlay" Grid.Row="1" Background="#D811121B" Visibility="Collapsed" Padding="38,23">
+            <Border CornerRadius="18" Background="#1C1D29" MaxWidth="660" MaxHeight="500" Padding="23,17,23,20" BorderThickness="1" BorderBrush="#39394D">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <DockPanel Margin="0,0,0,13">
+                        <Button x:Name="Back" DockPanel.Dock="Right" Style="{StaticResource barButton}" Content="&#xE8BB;" ToolTip="Закрыть историю"/>
+                        <TextBlock Text="История" FontSize="23" FontWeight="SemiBold"/>
+                    </DockPanel>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="Recent"/>
+                    </ScrollViewer>
+                    <TextBlock x:Name="Empty" Grid.Row="1" Foreground="#B6B5C9" TextAlignment="Center" VerticalAlignment="Center" Text="Здесь появятся готовые файлы"/>
+                    <DockPanel Grid.Row="2" Margin="0,15,0,0" x:Name="RecentActions">
+                        <Button x:Name="Forget" Style="{StaticResource ghost}" DockPanel.Dock="Right" Content="Очистить историю"/>
+                        <TextBlock Text="Сами файлы останутся на диске" Foreground="#9D9FB6" FontSize="13" VerticalAlignment="Center"/>
+                    </DockPanel>
+                </Grid>
+            </Border>
+        </Border>
+    </Grid>
+</Window>
