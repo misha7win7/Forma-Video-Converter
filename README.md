@@ -4,6 +4,8 @@
 
 **[Скачать Portable ZIP](https://github.com/misha7win7/Forma-Video-Converter/releases/latest/download/Forma-Video-Converter-Portable-win-x64.zip)** · [Скачать обычный EXE](https://github.com/misha7win7/Forma-Video-Converter/releases/latest/download/Forma-Video-Converter.exe) · [Все версии](https://github.com/misha7win7/Forma-Video-Converter/releases) · [Инструкция](User-Guide.md)
 
+![Окно Forma Video Converter Portable с выбором формата, битрейта и папки](docs/Forma-Video-Converter.png)
+
 | | Portable ZIP | Обычный EXE |
 |---|---|---|
 | Запуск | Распакуйте архив целиком и откройте **Forma Video Converter Portable.exe** | Запустите **Forma-Video-Converter.exe** |
